@@ -1,272 +1,204 @@
 .about-container {
-    padding-top: 5rem;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    background: transparent;
-    position: relative;
-    z-index: 1;
+  padding-top: var(--nav-offset);
+  min-height: 100vh;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.about-container--embedded {
+  padding-top: 0;
+  min-height: auto;
 }
 
 .about-section {
-    width: 90%;
-    max-width: 1200px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid transparent;
-    transition: all 0.3s ease;
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 2rem auto;
+  padding: 2rem;
 }
 
-.about-section:hover {
-    border: 1px solid #00d5ff;
-    animation: neonGlow 1.5s infinite;
+.about-section > h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
 }
 
-.about-section h1 {
-    color: white;
-    text-align: center;
-    margin-bottom: 2rem;
-    font-size: 2.5rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+.about-section > h1 i {
+  margin-right: 0.5rem;
+  color: var(--color-accent);
 }
 
-.about-section h1 i {
-    margin-right: 0.5rem;
-    color: #00d5ff;
+/* Bento grid */
+.about-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
 }
 
-.about-content {
-    color: white;
+.bento-cell {
+  background: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: transform var(--duration-micro), border-color var(--duration-micro), background var(--duration-micro);
+}
+
+.bento-cell:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 213, 255, 0.18);
+  background: var(--color-surface-hover);
+}
+
+.bento-intro {
+  grid-column: span 3;
 }
 
 .about-text {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin-bottom: 3rem;
-    text-align: center;
-    color: #e0e0e0;
-    padding: 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--color-body);
+  margin: 0;
 }
 
-.skills-section, .experience-section, .education-section {
-    margin-top: 3rem;
+.bento-skill h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.skills-section h2, .experience-section h2, .education-section h2 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: white;
-    font-size: 1.8rem;
+.bento-skill ul {
+  list-style: none;
+  padding: 0;
 }
 
-.skills-section h2 i, .experience-section h2 i, .education-section h2 i {
-    margin-right: 0.5rem;
-    color: #00d5ff;
+.bento-skill li {
+  color: var(--color-body);
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    padding: 1rem;
+.bento-skill li i {
+  color: var(--color-accent);
+  width: 1.1rem;
+  font-size: 0.95rem;
 }
 
-.skill-category {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1.5rem;
-    border-radius: 15px;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
+.bento-experience,
+.bento-education {
+  grid-column: span 1;
 }
 
-.skill-category:hover {
-    transform: translateY(-5px);
-    border: 1px solid #00d5ff;
-    animation: neonGlow 1.5s infinite;
+.bento-experience h2,
+.bento-education h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.skill-category h3 {
-    color: #00d5ff;
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
-    text-align: center;
+.bento-experience h2 i,
+.bento-education h2 i {
+  color: var(--color-accent);
 }
 
-.skill-category h3 i {
-    margin-right: 0.5rem;
+.bento-experience h3,
+.bento-education h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-heading);
+  margin: 0.75rem 0 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.skill-category ul {
-    list-style: none;
-    padding: 0;
-}
-
-.skill-category li {
-    color: #e0e0e0;
-    margin: 0.8rem 0;
-    padding-left: 1.5rem;
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.skill-category li i {
-    margin-right: 0.5rem;
-    color: #00d5ff;
-    font-size: 1.1rem;
-}
-
-/* Experience Section Styles */
-.experience-item, .education-item {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1.5rem;
-    border-radius: 15px;
-    margin-bottom: 1.5rem;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
-}
-
-.experience-item:hover, .education-item:hover {
-    transform: translateY(-5px);
-    border: 1px solid #00d5ff;
-    animation: neonGlow 1.5s infinite;
-}
-
-.experience-item h3, .education-item h3 {
-    color: #00d5ff;
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-}
-
-.experience-item h3 i, .education-item h3 i {
-    margin-right: 0.5rem;
+.bento-experience h3 i,
+.bento-education h3 i {
+  color: var(--color-accent);
+  font-size: 0.85rem;
 }
 
 .duration {
-    color: #e0e0e0;
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
+  color: var(--color-body-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
-.duration i {
-    margin-right: 0.5rem;
-    color: #00d5ff;
+.bento-experience ul {
+  list-style: none;
+  padding: 0;
 }
 
-.experience-item ul {
-    list-style: none;
-    padding: 0;
+.bento-experience li {
+  color: var(--color-body);
+  font-size: 0.9rem;
+  margin: 0.45rem 0;
+  padding-left: 1rem;
+  position: relative;
 }
 
-.experience-item li {
-    color: #e0e0e0;
-    margin: 0.8rem 0;
-    padding-left: 1.5rem;
-    position: relative;
-    display: flex;
-    align-items: center;
+.bento-experience li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
 }
 
-.experience-item li i {
-    margin-right: 0.5rem;
-    color: #00d5ff;
+.education-note {
+  color: var(--color-body);
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
 }
 
-.education-item p {
-    display: flex;
-    align-items: center;
+/* Desktop bento: experience spans 2 cols */
+@media screen and (min-width: 769px) {
+  .bento-experience {
+    grid-column: span 2;
+  }
+  .bento-education {
+    grid-column: span 1;
+  }
 }
 
-.education-item p i {
-    margin-right: 0.5rem;
-    color: #00d5ff;
-}
-
-/* Responsive Styles */
 @media screen and (max-width: 768px) {
-    .about-section {
-        width: 95%;
-        padding: 1.5rem;
-        margin: 1rem auto;
-    }
+  .about-section {
+    width: 95%;
+    padding: 1.5rem;
+  }
 
-    .about-section h1 {
-        font-size: 2rem;
-        margin-bottom: 1.5rem;
-    }
+  .about-bento {
+    grid-template-columns: 1fr;
+  }
 
-    .about-text {
-        font-size: 1rem;
-        padding: 0;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .skill-category, .experience-item, .education-item {
-        padding: 1.2rem;
-    }
-
-    .skills-section h2, .experience-section h2, .education-section h2 {
-        font-size: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .experience-item h3, .education-item h3 {
-        font-size: 1.2rem;
-    }
-
-    .experience-item li, .skill-category li {
-        font-size: 0.95rem;
-    }
+  .bento-intro,
+  .bento-experience,
+  .bento-education {
+    grid-column: span 1;
+  }
 }
 
 @media screen and (max-width: 480px) {
-    .about-section {
-        width: 100%;
-        border-radius: 0;
-        margin: 0;
-    }
-
-    .about-section h1 {
-        font-size: 1.8rem;
-    }
-
-    .about-text {
-        font-size: 0.95rem;
-    }
-
-    .skills-section, .experience-section, .education-section {
-        margin-top: 2rem;
-    }
-}
-
-/* Animation Keyframes */
-@keyframes neonGlow {
-    0% {
-        box-shadow: 0 0 5px #00d5ff,
-                    0 0 10px #00d5ff,
-                    0 0 15px #00d5ff;
-    }
-    50% {
-        box-shadow: 0 0 10px #00d5ff,
-                    0 0 20px #00d5ff,
-                    0 0 30px #00d5ff;
-    }
-    100% {
-        box-shadow: 0 0 5px #00d5ff,
-                    0 0 10px #00d5ff,
-                    0 0 15px #00d5ff;
-    }
+  .about-section {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    padding: 1.25rem;
+  }
 }

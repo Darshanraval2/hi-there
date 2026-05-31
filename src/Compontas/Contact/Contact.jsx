@@ -34,13 +34,13 @@ const Contact = () => {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "880e528f-f1eb-47a3-9f0d-19567fbdeb9c", // Replace with your Web3Forms access key
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
           ...formData,
         }),
       });
 
       const result = await response.json();
-      
+
       if (result.success) {
         setStatus({
           submitting: false,
@@ -146,8 +146,8 @@ const Contact = () => {
                 </div>
               )}
 
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 className="submit-button"
                 disabled={status.submitting}
               >

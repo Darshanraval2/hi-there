@@ -46,9 +46,9 @@ function ParticleBackground() {
                     },
                     links: {
                         color: "#00d5ff",
-                        distance: 150,
+                        distance: 140,
                         enable: true,
-                        opacity: 0.2,
+                        opacity: 0.12,
                         width: 1,
                     },
                     move: {
@@ -66,10 +66,10 @@ function ParticleBackground() {
                             enable: true,
                             area: 800,
                         },
-                        value: 100,
+                        value: 60,
                     },
                     opacity: {
-                        value: 0.5,
+                        value: 0.35,
                         animation: {
                             enable: true,
                             speed: 1,

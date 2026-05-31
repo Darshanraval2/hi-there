@@ -1,74 +1,115 @@
-*{
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-body{
-    background: linear-gradient(125deg, 
-        #1a1a2e 0%,
-        #101a33 25%,
-        #11243a 50%,
-        #141a2b 75%,
-        #000000 100%);
-    background-size: 400% 400%;
-    animation: gradientBG 15s ease infinite;
-    min-height: 100vh;
-    width: 100%;
-    overflow-x: hidden;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/500.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/600.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/700.css');
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-geist: 'Geist Sans', 'Inter', system-ui, sans-serif;
+  --color-heading: #ffffff;
+  --color-body: #a3a3b3;
+  --color-body-muted: #6b6b7b;
+  --color-accent: #00d5ff;
+  --color-accent-text: #0a0a12;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-hover: rgba(255, 255, 255, 0.06);
+  --glass-blur: 20px;
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --max-width: 1200px;
+  --nav-offset: 5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-enter: 0.5s;
+  --duration-micro: 0.2s;
 }
 
-/* Loading Animation */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-body);
+  background-color: #0a0a0f;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(0, 213, 255, 0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 15%, rgba(30, 45, 75, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 90% 70% at 50% 95%, rgba(16, 24, 48, 0.45) 0%, transparent 60%);
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Glass panel utility */
+.glass-panel {
+  background: var(--color-surface);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: var(--glass-border);
+  border-radius: var(--radius-md);
+}
+
+/* Loading */
 .loading-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.9);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 15, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
 }
 
 .loading-spinner {
-    width: 50px;
-    height: 50px;
-    border: 3px solid #f3f3f3;
-    border-top: 3px solid #00d5ff;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
 }
 
 .loading-text {
-    position: absolute;
-    color: #00d5ff;
-    font-size: 1.2rem;
-    margin-top: 80px;
-    text-shadow: 0 0 10px rgba(0, 213, 255, 0.5);
-    animation: pulse 1.5s ease-in-out infinite;
+  position: absolute;
+  color: var(--color-accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-top: 72px;
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  to { transform: rotate(360deg); }
 }
 
-@keyframes pulse {
-    0% { opacity: 0.5; }
-    50% { opacity: 1; }
-    100% { opacity: 0.5; }
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@keyframes gradientBG {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

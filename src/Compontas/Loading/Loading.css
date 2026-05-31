@@ -1,64 +1,31 @@
 .loading-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #1e1e1e;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    font-family: 'Consolas', 'Courier New', monospace;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.96);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  font-family: var(--font-sans);
 }
 
 .loading-spinner {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.loading-spinner::before {
-    content: '{';
-    font-size: 60px;
-    color: #00d5ff;
-    animation: blink 1s infinite;
-}
-
-.loading-spinner::after {
-    content: '}';
-    font-size: 60px;
-    color: #00d5ff;
-    animation: blink 1s infinite 0.5s;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
 }
 
 .loading-text {
-    position: absolute;
-    color: #00d5ff;
-    font-size: 1.2rem;
-    margin-top: 120px;
-    font-family: 'Consolas', 'Courier New', monospace;
-    white-space: nowrap;
-    overflow: hidden;
-    border-right: 2px solid #00d5ff;
-    animation: typing 3.5s steps(40, end) infinite,
-               blink-caret 0.75s step-end infinite;
+  position: absolute;
+  color: var(--color-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 64px;
 }
 
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
-
-@keyframes typing {
-    from { width: 0 }
-    to { width: 100% }
-}
-
-@keyframes blink-caret {
-    from, to { border-color: transparent }
-    50% { border-color: #00d5ff }
-} 
